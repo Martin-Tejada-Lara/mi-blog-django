@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Blog Django</title>
+</head>
+<body>
+
+    <h1>Mi Blog Django</h1>
+    <h2>Últimas publicaciones</h2>
+{% if user.is_authenticated %}
+
+    <p>Bienvenido, {{ user.username }}</p>
+
+    <a href="{% url 'crear_post' %}">
+        Crear nueva publicación
+    </a>
+
+    <a href="{% url 'perfil' %}">
+        Mi perfil
+    </a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
+{% else %}
+
+    <a href="{% url 'login' %}">
+        Iniciar sesión
+    </a>
+
+    <a href="{% url 'registro' %}">
+        Registrarse
+    </a>
+
+{% endif %}
+    {% for post in publicaciones %}
+
+        <article>
+            <h3>
+    <a href="{% url 'detalle' post.id %}">
+        {{ post.titulo }}
+    </a>
+</h3>
+
+            <p>{{ post.contenido }}</p>
+
+            <p>Autor: {{ post.autor }}</p>
+
+            <p>Fecha: {{ post.fecha_creacion }}</p>
+        </article>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Todavía no hay publicaciones disponibles.</p>
+
+    {% endfor %}
+
+</body>
+</html>
