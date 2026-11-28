@@ -1,74 +1,88 @@
-
 # Mi Blog Django
 
-Aplicación web desarrollada con Django que permite crear y administrar publicaciones mediante una interfaz web.
+Aplicación web desarrollada con Django y Python que permite crear, visualizar, editar y eliminar publicaciones mediante una interfaz web.
 
 ## Tecnologías utilizadas
 
 - Python 3.13
 - Django 6.1.3
 - Pillow 13.0.0
+- python-decouple 3.8
 - SQLite
+- HTML
 
 ## Funcionalidades
 
-- Listado de publicaciones.
-- Visualización del detalle de cada publicación.
-- Creación, edición y eliminación de publicaciones.
-- Carga y visualización de imágenes.
 - Registro de usuarios.
 - Inicio y cierre de sesión.
+- Creación de publicaciones.
+- Edición y eliminación de publicaciones propias.
+- Carga y visualización de imágenes.
 - Perfil de usuario con sus publicaciones.
-- Protección de operaciones según el usuario autenticado.
+- Control de permisos según el usuario autenticado.
+- Panel de administración de Django.
 
-## Instalación
+## Instalación y ejecución
 
-1. Clonar el repositorio:
+### 1. Clonar el repositorio
 
-   ```bash
-   git clone URL_DEL_REPOSITORIO
-   ```
+```bash
+git clone https://github.com/Martin-Tejada-Lara/mi-blog-django.git
+cd mi-blog-django
+```
 
-2. Ingresar a la carpeta:
+### 2. Crear y activar el entorno virtual
 
-   ```bash
-   cd blog_final
-   ```
+En Windows PowerShell:
 
-3. Crear el entorno virtual:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-   ```bash
-   python -m venv .venv
-   ```
+### 3. Instalar las dependencias
 
-4. Activar el entorno virtual:
+```bash
+pip install -r requirements.txt
+```
 
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
+### 4. Configurar las variables de entorno
 
-5. Instalar dependencias:
+Crear un archivo llamado `.env` dentro de la carpeta `blog_project`.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+El archivo debe contener:
 
-6. Ejecutar migraciones:
+```env
+SECRET_KEY=colocar-una-clave-secreta
+DEBUG=True
+```
 
-   ```bash
-   python manage.py migrate
-   ```
+Para generar una clave secreta nueva, ejecutar:
 
-7. Iniciar el servidor:
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
-   ```bash
-   python manage.py runserver
-   ```
+Copiar el resultado y reemplazar el valor de `SECRET_KEY`.
 
-8. Abrir en el navegador:
+**Importante:** no compartir ni subir el archivo `.env` a GitHub.
 
-   http://127.0.0.1:8000/
+### 5. Ejecutar las migraciones
+
+```bash
+python manage.py migrate
+```
+
+### 6. Iniciar el servidor
+
+```bash
+python manage.py runserver
+```
+
+Abrir en el navegador:
+
+http://127.0.0.1:8000/
 
 ## Autor
 
-Proyecto desarrollado como trabajo final de Django.
+Desarrollado como proyecto final de aprendizaje de Django y Python.
